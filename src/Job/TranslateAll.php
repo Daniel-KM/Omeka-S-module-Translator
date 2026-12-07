@@ -25,9 +25,7 @@ class TranslateAll extends AbstractTranslate
     {
         $this->initServices('translator/translate-all');
 
-        if (!$this->checkDeeplApiKey()) {
-            return;
-        }
+        $this->checkDeeplApiKey();
 
         $pairs = $this->normalizeLanguagePairs();
         if (!$pairs) {

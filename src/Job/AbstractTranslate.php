@@ -77,16 +77,15 @@ abstract class AbstractTranslate extends AbstractJob
     /**
      * Check the api key of the translation service and return it.
      */
-    protected function checkDeeplApiKey(): ?string
+    protected function checkDeeplApiKey(): string
     {
         $deeplApiKey = $this->getServiceLocator()
             ->get('Omeka\Cipher')
             ->decrypt((string) $this->settings->get('translator_deepl_api_key'));
         if (!$deeplApiKey) {
-            $this->logger->warn(
+            throw new \Common\Job\Exception\RuntimeException(
                 'No DeepL API key configured.' // @translate
             );
-            return null;
         }
         return $deeplApiKey;
     }

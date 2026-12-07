@@ -115,9 +115,7 @@ class TranslatePages extends AbstractTranslate
     {
         $this->initServices('translator/translate-pages');
 
-        if (!$this->checkDeeplApiKey()) {
-            return;
-        }
+        $this->checkDeeplApiKey();
 
         $this->pageTexts = new PageTexts(
             $this->settings->get('translator_pages_include', []),
