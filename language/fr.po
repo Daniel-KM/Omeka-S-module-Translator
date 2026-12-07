@@ -64,7 +64,7 @@ msgid ""
 "number of heavy jobs running at the same time."
 msgstr ""
 "Le module optionnel {link}Job Queue{link_end} peut être installé pour éviter "
-"que les mêmes tâches en arrière-plan ne s'exécutent en parallèle et pour "
+"que les mêmes tâches en arrière-plan ne s’exécutent en parallèle et pour "
 "limiter les grosses tâches simultanées."
 
 #: Module.php:417
